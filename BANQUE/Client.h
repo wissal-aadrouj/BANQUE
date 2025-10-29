@@ -3,6 +3,7 @@
 using namespace std;
 #include "Compte.h"
 #include "Date.h"
+using namespace Bank;
 class Client
 {
 	private:
@@ -13,7 +14,7 @@ class Client
 	Compte compteBancaire;
 public:
 	Client(string n, string p, string cin, Date dn, Compte cb);
-	Client(string n, string p, string cin, Date* dn, Compte* cb);
+	//Client(string n, string p, string cin, Date* dn, Compte* cb);
 	//Client(string n, string p, string cin, Date& dn, Compte& cb);
 	void afficherClient() const;
 	

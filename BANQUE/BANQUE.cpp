@@ -3,16 +3,35 @@
 
 #include <iostream>
 #include "Client.h"
+#include "C_courent.h"
+#include "C_epargne.h"
+using namespace Bank;
 int main()
 {   
     Date dn(06, 12, 2005);
-    Compte C1("1234567899876", 0.00, "MAD");
+    Date dc(06, 12, 2024);
+    Compte C1("1234567899876", 0.00, "MAD",dc);
+    Compte C2("1234567811111", 10.00, "MAD", dc);
     Client Cl1("AADROUJ", "WISSAL", "BL168972", dn, C1);
     Cl1.afficherClient();
-    Client Cl2("AADROUJ", "WISSAL", "BL168972", &dn, &C1);
+    Client Cl2("JAMALI", "Salma", "BL168973", dn, C2);
 	Cl2.afficherClient();
-    //passage par reference : Client Cl3("AADROUJ", "WISSAL", "BL168972", dn, C1);
+    C1.crediter(2000);
+    C1.afficherCompte();
+    C1.debiter(1000);
+    C1.afficherCompte();
+    C_courent Cr("123456555555", 200, "MAD", dc, 100);
+    Cr.afficherCompte();
+    Cr.debiter(100);
+    Cr.afficherCompte();
 
+    Date aujourdhui(29, 10, 2025);
+    Date dl(29, 10, 2026);
+
+    C_epargne Ce("123458888888", 5000, "MAD", dc,0.25,dl);
+    Ce.afficherCompte();
+    Ce.debiter(200,aujourdhui);
+    Ce.afficherCompte();
     
 }
 

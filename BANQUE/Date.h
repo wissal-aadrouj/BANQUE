@@ -8,7 +8,9 @@ private:
 	int mois;
 	int annee;
 public:
+	Date();
 	Date(int j, int m, int a);
 	void afficherDate() const;
+	bool avantDelai(Date);
 };
 
